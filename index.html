@@ -41,6 +41,8 @@ nav a:hover{color:var(--ink)}
 .btn:hover{transform:translateY(-1px)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 18px;font-size:20px}
+.who .status{margin:0}
 .status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--pass);border:1px solid color-mix(in srgb,var(--pass) 40%,transparent);border-radius:999px;padding:4px 12px;margin-bottom:18px}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--pass)}
 .hero h1{font-size:clamp(48px,7.5vw,92px);font-weight:700}
@@ -144,39 +146,66 @@ footer.contact{background:var(--term);color:var(--termink)}
 .card .btn{margin-top:14px;width:100%;justify-content:center;border-color:#3fd47f;background:#3fd47f;color:#0d1117}
 .copied{color:#3fd47f;font-size:14px;min-height:20px;margin-top:8px;text-align:center}
 .fine{padding:18px max(5vw,16px);text-align:center;color:#7d8590;font-size:14px;border-top:1px solid #21262d}
+
+/* build/break switch */
+.hero h1 .two{display:block;color:var(--mute);font-size:.5em;letter-spacing:-.01em;margin-top:10px}
+.hero h1 .two b{color:var(--bug)}
+.hero h1 .one b{color:var(--pass)}
+.modes{display:flex;gap:4px;margin-left:auto;background:#0d1117;border-radius:8px;padding:3px}
+.modes button{background:none;border:0;color:#8b949e;font:600 13px "IBM Plex Mono",monospace;padding:5px 12px;border-radius:6px;cursor:pointer;min-height:30px}
+.modes button[aria-pressed=true]{background:#21262d;color:#fff}
+.modes button[data-m=build][aria-pressed=true]{color:#3fd47f}
+.modes button[data-m=break][aria-pressed=true]{color:#ff7b72}
+.term .kw{color:#ff7b72}.term .fn{color:#d2a8ff}.term .st{color:#a5d6ff}.term .cm{color:#7d8590}
+.caret{display:inline-block;width:8px;height:1.1em;background:#3fd47f;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* bug hunt */
+section,header.band{position:relative}
+.bug{position:absolute;width:30px;height:30px;padding:3px;border:0;background:none;cursor:pointer;opacity:.6;transition:opacity .2s,transform .2s;z-index:2}
+.bug:hover{opacity:1;transform:rotate(-12deg) scale(1.15)}
+.bug svg{width:100%;height:100%;display:block}
+.bug.got{opacity:1;pointer-events:none;transform:scale(.9)}
+.bug.got .b1{display:none}.bug .b2{display:none}.bug.got .b2{display:block}
+.hunt{display:inline-flex;align-items:center;gap:6px;font:600 13px "IBM Plex Mono",monospace;border:1px solid var(--rule);border-radius:999px;padding:4px 10px;color:var(--mute);white-space:nowrap}
+.hunt.done{color:var(--pass);border-color:var(--pass)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);padding:14px 18px;border-radius:12px;max-width:min(92vw,520px);display:flex;gap:14px;align-items:center;z-index:20;transition:transform .35s;box-shadow:0 18px 40px -18px #0009}
+.toast.show{transform:translate(-50%,0)}
+.toast a{color:var(--hl);font-weight:600;white-space:nowrap}
+.toast button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
 @media(max-width:960px){.hero,.demo,.ticket{grid-template-columns:minmax(0,1fr)}.cov,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.suites,.cases,.creds{grid-template-columns:minmax(0,1fr)}.suite.lead ul{columns:1}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(3){border-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--rule)}.rel{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media(max-width:560px){.cov,.skills{grid-template-columns:minmax(0,1fr)}nav .wrap a:not(.keep){display:none}.term pre{font-size:13px;min-height:300px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.caret{animation:none}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Chirag Vyas<span>.</span></b><a href="#demo">Bug demo</a><a href="#services">Services</a><a href="#work">Work</a><a href="#log">Experience</a><a class="keep" href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Chirag Vyas<span>.</span></b><a href="#demo">Bug demo</a><a href="#services">Services</a><a href="#work">Work</a><a href="#log">Experience</a><a class="keep" href="#contact">Contact</a><span class="hunt" id="hunt-count" title="Tiny bugs are hidden on this page. Click them.">0/6 bugs found</span></div></nav>
 
 <header class="band"><div class="wrap hero">
   <div>
-    <div class="status"><i></i>Available for freelance work</div>
-    <h1>Chirag Vyas</h1>
+    <p class="who"><b>Chirag Vyas</b> <span class="status"><i></i>Available for freelance work</span></p>
+    <h1><span class="one">I <b>build</b> it.</span><span class="two">Then I try to <b>break</b> it.</span></h1>
     <p class="role">Full Stack Developer for web, mobile apps and AI, with a QA automation background.</p>
     <p class="lede">I build web apps, Android and iOS apps, and AI features, and I test everything before you receive it. As a QA engineer, I find the bugs <mark>before your users do</mark> and add the automated tests that keep them from coming back.</p>
     <div class="cta"><a class="btn go" href="#contact">Start a project</a><a class="btn" href="#demo">Watch me find bugs</a></div>
+    <p class="meta" style="margin-bottom:4px"><mark>Psst: 6 tiny bugs are hidden on this page. Can you find them?</mark></p>
     <p class="meta">Remote, worldwide · <a href="https://github.com/chiragfreelancerupwork-tech" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/chirag-vyas-62518b76/" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
   <div class="term" aria-label="Test run summary">
-    <header><i></i><i></i><i></i><span>chirag.spec.ts — npx playwright test</span></header>
+    <header><i></i><i></i><i></i><span id="fname">checkout.tsx</span><div class="modes" role="group" aria-label="Mode"><button type="button" data-m="build" aria-pressed="true">Build</button><button type="button" data-m="break" aria-pressed="false">Break</button></div></header>
     <pre id="run" aria-live="polite"></pre>
-    <footer><span><b id="passed">0</b> passed</span><span>0 failed</span><span id="dur">0.0s</span><button class="rerun" id="rerun" type="button">Run again</button></footer>
+    <footer id="tfoot"><span id="st1">writing code…</span><span id="st2"></span><span id="dur"></span><button class="rerun" id="rerun" type="button">Replay</button></footer>
   </div>
 </div></header>
 
-<div class="wrap"><div class="strip">
+<div class="wrap" style="position:relative"><button class="bug" type="button" aria-label="Hidden bug, click to squash" style="right:2%;top:-16px"><svg viewBox="0 0 24 24"><g class="b1" fill="var(--bug)"><ellipse cx="12" cy="14" rx="5.5" ry="6.5"/><circle cx="12" cy="6.5" r="3"/><path d="M6.5 11 3 9M6.5 15H2.5M7 18.5l-3 2.5M17.5 11 21 9M17.5 15h4M17 18.5l3 2.5M10.5 4 9 1.5M13.5 4 15 1.5" stroke="var(--bug)" stroke-width="1.6" stroke-linecap="round"/><path d="M12 8v12.5" stroke="#fff" stroke-width="1.2"/></g><g class="b2"><circle cx="12" cy="12" r="10" fill="var(--pass)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg></button><div class="strip">
   <div><strong>5+</strong><span>years testing software for companies</span></div>
   <div><strong>3</strong><span>platforms I build and test: web, Android, iOS</span></div>
   <div><strong>3</strong><span>automation tools: Playwright, Selenium, Appium</span></div>
   <div><strong>6</strong><span>services: web, mobile, AI, Shopify, plugins, testing</span></div>
 </div></div>
 
-<section class="band" id="demo"><div class="wrap">
+<section class="band" id="demo"><button class="bug" type="button" aria-label="Hidden bug, click to squash" style="left:1.5%;top:48%"><svg viewBox="0 0 24 24"><g class="b1" fill="var(--bug)"><ellipse cx="12" cy="14" rx="5.5" ry="6.5"/><circle cx="12" cy="6.5" r="3"/><path d="M6.5 11 3 9M6.5 15H2.5M7 18.5l-3 2.5M17.5 11 21 9M17.5 15h4M17 18.5l3 2.5M10.5 4 9 1.5M13.5 4 15 1.5" stroke="var(--bug)" stroke-width="1.6" stroke-linecap="round"/><path d="M12 8v12.5" stroke="#fff" stroke-width="1.2"/></g><g class="b2"><circle cx="12" cy="12" r="10" fill="var(--pass)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg></button><div class="wrap">
   <h2>Try it: can you spot the bugs?</h2>
   <p class="lede">This checkout looks fine. It has 4 problems that would cost a store real orders. Press the button to see what my tests catch.</p>
   <div class="demo" id="demoBox">
@@ -201,7 +230,7 @@ footer.contact{background:var(--term);color:var(--termink)}
   </div>
 </div></section>
 
-<section class="band alt" id="services"><div class="wrap">
+<section class="band alt" id="services"><button class="bug" type="button" aria-label="Hidden bug, click to squash" style="right:3%;top:40px"><svg viewBox="0 0 24 24"><g class="b1" fill="var(--bug)"><ellipse cx="12" cy="14" rx="5.5" ry="6.5"/><circle cx="12" cy="6.5" r="3"/><path d="M6.5 11 3 9M6.5 15H2.5M7 18.5l-3 2.5M17.5 11 21 9M17.5 15h4M17 18.5l3 2.5M10.5 4 9 1.5M13.5 4 15 1.5" stroke="var(--bug)" stroke-width="1.6" stroke-linecap="round"/><path d="M12 8v12.5" stroke="#fff" stroke-width="1.2"/></g><g class="b2"><circle cx="12" cy="12" r="10" fill="var(--pass)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg></button><div class="wrap">
   <h2>What I can do for you</h2>
   <p class="lede">Pick one service or combine them. I build the whole product, and every build goes through the same checks a QA engineer would run.</p>
   <div class="suites">
@@ -226,7 +255,7 @@ footer.contact{background:var(--term);color:var(--termink)}
   </div>
 </div></section>
 
-<section class="band" id="coverage"><div class="wrap">
+<section class="band" id="coverage"><button class="bug" type="button" aria-label="Hidden bug, click to squash" style="right:6%;bottom:24px"><svg viewBox="0 0 24 24"><g class="b1" fill="var(--bug)"><ellipse cx="12" cy="14" rx="5.5" ry="6.5"/><circle cx="12" cy="6.5" r="3"/><path d="M6.5 11 3 9M6.5 15H2.5M7 18.5l-3 2.5M17.5 11 21 9M17.5 15h4M17 18.5l3 2.5M10.5 4 9 1.5M13.5 4 15 1.5" stroke="var(--bug)" stroke-width="1.6" stroke-linecap="round"/><path d="M12 8v12.5" stroke="#fff" stroke-width="1.2"/></g><g class="b2"><circle cx="12" cy="12" r="10" fill="var(--pass)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg></button><div class="wrap">
   <h2>Test coverage</h2>
   <p class="lede">Areas I've tested at a full-service software agency for international clients.</p>
   <div class="cov">
@@ -256,7 +285,7 @@ footer.contact{background:var(--term);color:var(--termink)}
   </div>
 </div></section>
 
-<section class="band" id="log"><div class="wrap">
+<section class="band" id="log"><button class="bug" type="button" aria-label="Hidden bug, click to squash" style="right:12%;top:55%"><svg viewBox="0 0 24 24"><g class="b1" fill="var(--bug)"><ellipse cx="12" cy="14" rx="5.5" ry="6.5"/><circle cx="12" cy="6.5" r="3"/><path d="M6.5 11 3 9M6.5 15H2.5M7 18.5l-3 2.5M17.5 11 21 9M17.5 15h4M17 18.5l3 2.5M10.5 4 9 1.5M13.5 4 15 1.5" stroke="var(--bug)" stroke-width="1.6" stroke-linecap="round"/><path d="M12 8v12.5" stroke="#fff" stroke-width="1.2"/></g><g class="b2"><circle cx="12" cy="12" r="10" fill="var(--pass)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg></button><div class="wrap">
   <h2>Release history</h2>
   <div class="log">
     <div class="rel now"><span class="v">2025 – now</span><div><h3>Senior QA Analyst · Outright Solutions (Crescentek)</h3><ul><li>Test plans and test cases from requirements, risky paths first</li><li>Playwright and Appium automation; API tests in Postman; JIRA and GitLab</li></ul></div></div>
@@ -266,7 +295,7 @@ footer.contact{background:var(--term);color:var(--termink)}
   </div>
 </div></section>
 
-<section class="band alt" id="skills"><div class="wrap">
+<section class="band alt" id="skills"><button class="bug" type="button" aria-label="Hidden bug, click to squash" style="left:2%;bottom:30px"><svg viewBox="0 0 24 24"><g class="b1" fill="var(--bug)"><ellipse cx="12" cy="14" rx="5.5" ry="6.5"/><circle cx="12" cy="6.5" r="3"/><path d="M6.5 11 3 9M6.5 15H2.5M7 18.5l-3 2.5M17.5 11 21 9M17.5 15h4M17 18.5l3 2.5M10.5 4 9 1.5M13.5 4 15 1.5" stroke="var(--bug)" stroke-width="1.6" stroke-linecap="round"/><path d="M12 8v12.5" stroke="#fff" stroke-width="1.2"/></g><g class="b2"><circle cx="12" cy="12" r="10" fill="var(--pass)"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g></svg></button><div class="wrap">
   <h2>Toolkit</h2>
   <div class="skills">
     <div><h3>Web development</h3><div class="chips"><span>Next.js</span><span>React</span><span>TypeScript</span><span>JavaScript</span><span>Tailwind CSS</span></div></div>
@@ -301,6 +330,7 @@ footer.contact{background:var(--term);color:var(--termink)}
   <div class="fine">Chirag Vyas · Full Stack Developer (Web, App &amp; AI) · QA Automation Engineer</div>
 </footer>
 
+<div class="toast" id="toast" role="status"><span>All 6 bugs found. You test like a pro, now imagine me on your product.</span><a href="#contact">Let's talk</a><button type="button" id="tclose" aria-label="Close">×</button></div>
 <script>
 {
 const specs=[
@@ -313,25 +343,60 @@ const specs=[
   ['ships every build tested','always'],
   ['works with clients worldwide','remote']
 ];
-const pre=document.getElementById('run'),passed=document.getElementById('passed'),dur=document.getElementById('dur');
+const code=[
+  '<span class="cm">// checkout.tsx — built for your store</span>',
+  '<span class="kw">export default function</span> <span class="fn">Checkout</span>({ cart }) {',
+  '  <span class="kw">const</span> total = <span class="fn">applyDiscount</span>(cart.total, cart.code)',
+  '  <span class="kw">const</span> ai = <span class="fn">useAssistant</span>(<span class="st">"help the buyer"</span>)',
+  '  <span class="kw">return</span> (',
+  '    &lt;<span class="fn">Cart</span> items={cart.items} /&gt;',
+  '    &lt;<span class="fn">PayButton</span> amount={total} /&gt;',
+  '  )',
+  '}',
+  '',
+  '<span class="cm">// web · Android · iOS — next: try to break it</span>'
+];
+const pre=document.getElementById('run'),st1=document.getElementById('st1'),st2=document.getElementById('st2'),dur=document.getElementById('dur'),fname=document.getElementById('fname');
+const mbtns=[...document.querySelectorAll('.modes button')];
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let timer=null;
-const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let timer=null,auto=true;
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function line(i){const [t,n]=specs[i];return '<span class="ok">  ✓</span> '+(i+1)+' chirag › '+esc(t)+' <span class="dim">('+esc(n)+')</span>\n'}
 const headTxt='<span class="dim">Running '+specs.length+' tests using 1 worker</span>\n\n';
 const doneTxt='\n<span class="ok">  '+specs.length+' passed</span> <span class="dim">— ready to hire</span>';
-function finish(){pre.innerHTML=headTxt+specs.map((_,i)=>line(i)).join('')+doneTxt;passed.textContent=specs.length;dur.textContent='4.2s'}
-function play(){
-  clearInterval(timer);
-  if(reduce){finish();return}
-  let i=0;pre.innerHTML=headTxt;passed.textContent='0';dur.textContent='0.0s';
+function setMode(m){mbtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));fname.textContent=m==='build'?'checkout.tsx':'chirag.spec.ts — npx playwright test'}
+function build(){
+  clearInterval(timer);setMode('build');st1.textContent='writing code…';st2.textContent='';dur.textContent='';
+  if(reduce){pre.innerHTML=code.join('\n');st1.textContent='built';return}
+  let i=0;pre.innerHTML='<span class="caret"></span>';
   timer=setInterval(()=>{
-    if(i<specs.length){pre.innerHTML+=line(i);i++;passed.textContent=i;dur.textContent=(i*0.52).toFixed(1)+'s'}
-    else{pre.innerHTML+=doneTxt;dur.textContent='4.2s';clearInterval(timer)}
-  },430);
+    if(i<code.length){pre.innerHTML=code.slice(0,++i).join('\n')+'<span class="caret"></span>'}
+    else{clearInterval(timer);st1.textContent='built';if(auto){auto=false;setTimeout(brk,900)}}
+  },260);
 }
-play();
-document.getElementById('rerun').addEventListener('click',play);
+function brk(){
+  clearInterval(timer);setMode('break');
+  const fin=()=>{pre.innerHTML=headTxt+specs.map((_,k)=>line(k)).join('')+doneTxt;st1.innerHTML='<b>'+specs.length+'</b> passed';st2.textContent='0 failed';dur.textContent='4.2s'};
+  if(reduce){fin();return}
+  let i=0;pre.innerHTML=headTxt;st1.innerHTML='<b>0</b> passed';st2.textContent='0 failed';
+  timer=setInterval(()=>{
+    if(i<specs.length){pre.innerHTML+=line(i);i++;st1.innerHTML='<b>'+i+'</b> passed';dur.textContent=(i*0.52).toFixed(1)+'s'}
+    else{clearInterval(timer);fin()}
+  },380);
+}
+mbtns.forEach(b=>b.addEventListener('click',()=>{auto=false;b.dataset.m==='build'?build():brk()}));
+document.getElementById('rerun').addEventListener('click',()=>{auto=true;build()});
+build();
+
+const bugs=[...document.querySelectorAll('.bug')],hc=document.getElementById('hunt-count'),toast=document.getElementById('toast');
+let got=0;
+bugs.forEach(b=>b.addEventListener('click',()=>{
+  if(b.classList.contains('got'))return;
+  b.classList.add('got');got++;
+  hc.textContent=got+'/'+bugs.length+' bugs found';
+  if(got===bugs.length){hc.classList.add('done');toast.classList.add('show')}
+}));
+document.getElementById('tclose').addEventListener('click',()=>toast.classList.remove('show'));
 
 const box=document.getElementById('demoBox'),hunt=document.getElementById('hunt');
 hunt.addEventListener('click',()=>{
