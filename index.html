@@ -11,7 +11,7 @@
 /* VOICE everyday-occasion: a freelancer's page that must feel unlike any template
    IDEA a test report: the page is a QA run on Chirag himself, every claim a passing check
    PICTURE a live test runner in the hero that runs his specs, plus a clickable "find the bugs" demo
-   COLOUR electric cobalt #2b3ff5 hero field, acid lime #c6f432 for build/pass, coral #ff5a4e for bugs, deep ink #0b0f2e
+   COLOUR deep navy #0b0f2e hero field, cobalt #2b3ff5 accents, acid lime #c6f432 for build/pass, coral #ff5a4e for bugs, deep ink #0b0f2e
    TYPE IBM Plex Sans for reading, IBM Plex Mono only inside the runner and labels of code
    LAYOUT laptop: name and promise left, runner right; phone: name, runner, buttons */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f2e);--ink:light-dark(#0b0f2e,#eef0ff);--mute:light-dark(#4a5070,#aab0d6);--rule:light-dark(#e3e5f2,#232a5e);--panel:light-dark(#eef0ff,#121845);--pass:light-dark(#2b3ff5,#c6f432);--bug:#ff5a4e;--hl:#c6f432;--cobalt:#2b3ff5;--lime:#c6f432;--term:#0b0f2e;--termink:#dfe3ff}
@@ -175,7 +175,12 @@ section,header.band{position:relative}
 .toast button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
 
 /* cobalt hero field */
-header.band{background:var(--cobalt);color:#fff}
+header.band{background:#0b0f2e;color:#fff}
+header.band .term{background:#151b4a;border:1px solid #2a3270}
+header.band .term header{background:#1c2358;color:#aab0d6}
+header.band .modes{background:#0b0f2e}
+header.band .term footer{border-top-color:#2a3270}
+header.band .rerun{border-color:#3a4386}
 header.band .lede,header.band .meta{color:#d7dbff}
 header.band .meta a{color:#fff}
 header.band .role{color:#fff}
