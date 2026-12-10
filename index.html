@@ -6,255 +6,346 @@
 <title>Chirag Vyas Portfolio</title>
 <meta name="description" content="Chirag Vyas – Full Stack Developer for web, mobile apps and AI features, with a QA automation background. Next.js, React Native, Supabase, AI APIs, Playwright, Shopify.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* VOICE work: a calm, credible freelancer portfolio for clients and recruiters
-   IDEA a metro map: the career runs as one thick line, each job a station, each skill family a line colour
-   PICTURE the career line from 2017 to today, coloured by era: support, manual QA, automation
-   COLOUR white ground, ink black, red #e6261f automation, blue #0a5cff QA, amber #ffb400 support, green #00a05a building
-   TYPE Figtree 800 for headings, Figtree for text
-   LAYOUT title and contact across the top, metro line full width beneath; phone: line turns vertical */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--mute:light-dark(#4a5260,#a7b0bd);--rule:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f5f6f8,#161b22);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--amber:#ffb400;--green:light-dark(#00a05a,#2bc27f)}
+/* VOICE everyday-occasion: a freelancer's page that must feel unlike any template
+   IDEA a test report: the page is a QA run on Chirag himself, every claim a passing check
+   PICTURE a live test runner in the hero that runs his specs, plus a clickable "find the bugs" demo
+   COLOUR white paper, ink #101418, pass green #0f9d58, bug red #e5484d, highlighter yellow #ffe14d
+   TYPE IBM Plex Sans for reading, IBM Plex Mono only inside the runner and labels of code
+   LAYOUT laptop: name and promise left, runner right; phone: name, runner, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#4b5563,#a3acb8);--rule:light-dark(#e4e7eb,#262b31);--panel:light-dark(#f6f7f9,#171b20);--pass:light-dark(#0f9d58,#34c77b);--bug:light-dark(#e5484d,#ff6b70);--hl:light-dark(#ffe14d,#c9a800);--term:#0d1117;--termink:#d6dde6}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
-h3{font-size:20px;letter-spacing:-.01em}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:700;margin-bottom:12px}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 p{margin:0 0 12px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
-.lede{color:var(--mute);max-width:62ch;font-size:17px}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lede{color:var(--mute);font-size:17px;max-width:62ch}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 2px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
-nav b{font-weight:800;margin-right:auto}
-nav a{text-decoration:none;font-weight:500;color:var(--mute)}
-nav a:hover,nav a:focus-visible{color:var(--ink)}
-.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
-.hero h1{font-size:clamp(44px,7vw,80px)}
-.role{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:14px 0 16px}
-.role span{color:var(--red)}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
-.facts div{background:var(--bg);padding:16px}
-.facts strong{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1}
-.facts span{color:var(--mute);font-size:14px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
-.btn.main{background:var(--ink);color:var(--bg)}
-.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.contact-line{margin-top:14px;color:var(--mute);font-size:15px}
-/* metro */
-.metro{margin-top:clamp(28px,4vw,48px)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--mute);margin-bottom:18px}
-.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:7px;vertical-align:middle}
-.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
-.stop{position:relative;padding-top:46px;padding-right:12px}
-.stop::before{content:"";position:absolute;top:14px;left:0;right:0;height:10px;background:var(--c)}
-.stop:first-child::before{left:12px;border-radius:5px 0 0 5px}
-.stop:last-child::before{right:0;border-radius:0 5px 5px 0}
-.stop::after{content:"";position:absolute;top:5px;left:0;width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--c)}
-.stop.now::after{background:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 25%,transparent)}
-.stop small{display:block;font-weight:600;color:var(--c);font-size:14px;white-space:nowrap}
-.stop b{display:block;font-size:17px;line-height:1.25;margin:2px 0}
-.stop span{color:var(--mute);font-size:14px}
-@media(prefers-reduced-motion:no-preference){.stop.now::after{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--c) 0%,transparent)}}}
-/* services */
+nav b{margin-right:auto;font-weight:700}
+nav b span{color:var(--pass)}
+nav a{text-decoration:none;color:var(--mute);font-weight:500}
+nav a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--pass);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:none;color:var(--ink);font-size:16px;cursor:pointer}
+.btn.go{background:var(--pass);border-color:var(--pass);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--pass);border:1px solid color-mix(in srgb,var(--pass) 40%,transparent);border-radius:999px;padding:4px 12px;margin-bottom:18px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--pass)}
+.hero h1{font-size:clamp(48px,7.5vw,92px);font-weight:700}
+.hero .role{font-size:clamp(19px,2.2vw,24px);font-weight:500;margin:16px 0 14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}
+.meta{color:var(--mute);font-size:15px}
+.term{background:var(--term);color:var(--termink);border-radius:14px;overflow:hidden;box-shadow:0 1px 0 #ffffff14 inset,0 24px 48px -28px #0008}
+.term header{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#161b22;font-size:13px;color:#8b949e}
+.term header i{width:11px;height:11px;border-radius:50%;background:#3a4048}
+.term header span{margin-left:8px}
+.term pre{margin:0;padding:18px 18px 8px;font:14px/1.75 "IBM Plex Mono",monospace;white-space:pre-wrap;min-height:330px}
+.term .ok{color:#3fd47f}.term .dim{color:#7d8590}.term .y{color:#ffe14d}
+.term footer{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 18px 16px;border-top:1px solid #21262d;font:600 14px "IBM Plex Mono",monospace}
+.term footer b{color:#3fd47f}
+.term footer .rerun{margin-left:auto;background:none;border:1px solid #30363d;color:var(--termink);border-radius:6px;padding:4px 10px;font:inherit;cursor:pointer;min-height:32px}
+/* stats strip */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.strip div{padding:22px max(2vw,12px);border-left:1px solid var(--rule)}
+.strip div:first-child{border-left:0}
+.strip strong{display:block;font-size:clamp(30px,3.6vw,44px);font-weight:700;line-height:1}
+.strip span{color:var(--mute);font-size:14px}
+/* bug demo */
 .alt{background:var(--panel)}
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-.out{font-weight:600;margin-bottom:8px}
-.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:24px}
-.areas h3{padding-top:12px;border-top:4px solid var(--c);margin-bottom:6px}
-.areas ul{margin:0;padding-left:18px;color:var(--mute)}
-.areas li{margin:4px 0}
-.inds{margin-top:28px;color:var(--mute)}
-.inds strong{color:var(--ink)}
-.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:20px}
-.why h3{margin-bottom:8px;padding-top:14px;border-top:4px solid var(--ink)}
-.why p{color:var(--mute)}
-.proj h3{font-size:22px}
-.card{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:22px}
-.card h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.card h3 i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c)}
-.card ul{margin:0;padding-left:18px;color:var(--mute)}
-.card li{margin:4px 0}
-/* project */
-.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:24px;gap:clamp(24px,4vw,56px);align-items:start}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tags span{border:1px solid var(--rule);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500}
-.run{border:1px solid var(--rule);border-radius:14px;overflow:hidden}
-.run header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;background:var(--panel);font-weight:600}
-.run header em{font-style:normal;color:var(--green)}
-.run h4{margin:0;padding:12px 18px 4px;font-size:14px;font-weight:600;color:var(--c)}
-.run ul{list-style:none;margin:0;padding:0 18px 10px}
-.run li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule);font-size:15px}
-.run li:last-child{border-bottom:0}
-.run li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/100%}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.app{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:26px;position:relative}
+.app h3{margin-bottom:4px}
+.app small{color:var(--mute)}
+.fld{margin-top:16px;position:relative}
+.fld label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.fld .box{border:1px solid var(--rule);border-radius:8px;padding:11px 12px;background:var(--panel);font-size:16px}
+.price{display:flex;justify-content:space-between;margin-top:18px;font-weight:600}
+.pay{margin-top:16px;width:100%;min-height:46px;border:0;border-radius:8px;background:#9aa3ad;color:#fff;font:600 16px "IBM Plex Sans",sans-serif}
+.pin{position:absolute;right:-12px;top:-10px;width:28px;height:28px;border-radius:50%;background:var(--bug);color:#fff;font:700 14px/28px "IBM Plex Sans",sans-serif;text-align:center;transform:scale(0);transition:transform .25s}
+.found .pin{transform:scale(1)}
+.found .bad{outline:2px dashed var(--bug);outline-offset:3px}
+.bugs{list-style:none;margin:16px 0 0;padding:0;counter-reset:b}
+.bugs li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--rule);opacity:.35;transition:opacity .3s}
+.found .bugs li{opacity:1}
+.bugs li::before{counter-increment:b;content:counter(b);width:28px;height:28px;border-radius:50%;background:var(--bug);color:#fff;font-weight:700;text-align:center;line-height:28px;font-size:14px}
+.bugs b{display:block}
+.bugs span{color:var(--mute);font-size:15px}
+.hint{color:var(--mute);font-size:14px;margin-top:10px}
+/* services */
+.suites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.suite{border:1px solid var(--rule);border-radius:14px;padding:24px;background:var(--bg)}
+.suite .head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:6px;flex-wrap:wrap}
+.suite .pc{font:600 13px "IBM Plex Mono",monospace;color:var(--pass);white-space:nowrap}
+.suite .out{font-weight:500;margin-bottom:10px}
+.suite ul{list-style:none;margin:0;padding:0}
+.suite li{position:relative;padding:5px 0 5px 26px;color:var(--mute)}
+.suite li::before{content:"";position:absolute;left:0;top:10px;width:16px;height:16px;border-radius:50%;background:var(--pass) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center/100%}
+.suite.lead{grid-column:1/-1;border:2px solid var(--ink)}
+.suite.lead ul{columns:2;column-gap:32px}
+/* coverage */
+.cov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:28px}
+.cov h3{font-size:18px;margin-bottom:8px}
+.cov p{color:var(--mute);font-size:15px;margin:0}
+.inds{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px}
+.inds span{border:1px solid var(--rule);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:500}
+/* case files */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.case{background:var(--bg);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.case header{padding:14px 22px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.case header b{color:var(--ink)}
+.case .body{padding:20px 22px 22px}
+.case dl{margin:12px 0 0;display:grid;gap:12px}
+.case dt{font-weight:600;font-size:14px}
+.case dd{margin:2px 0 0;color:var(--mute)}
+.case .res{background:color-mix(in srgb,var(--pass) 10%,transparent);border-left:3px solid var(--pass);padding:10px 12px;border-radius:0 8px 8px 0}
+.case .res dd{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font:500 13px "IBM Plex Mono",monospace;background:var(--panel);border-radius:6px;padding:3px 8px}
+/* release log */
+.log{margin-top:28px;border-left:3px solid var(--ink);padding-left:0}
+.rel{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:24px;padding:0 0 26px 26px;position:relative}
+.rel::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.rel.now::before{background:var(--pass);border-color:var(--pass)}
+.rel .v{font:600 14px "IBM Plex Mono",monospace;color:var(--mute);white-space:nowrap}
+.rel h3{font-size:19px}
+.rel p{color:var(--mute);margin:4px 0 0}
+.rel ul{margin:6px 0 0;padding-left:18px;color:var(--mute)}
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:20px}
-.skills div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.skills dt{font-weight:600}
-.skills dd{margin:0;color:var(--mute)}
-/* experience */
-.jobs{margin-top:20px}
-.job{display:grid;grid-template-columns:14em minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--rule)}
-.job .when{font-weight:600;color:var(--c)}
-.job .where{color:var(--mute);font-size:14px}
-.job ul{margin:8px 0 0;padding-left:18px;color:var(--mute)}
-.job li{margin:3px 0}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
-footer{background:var(--ink);color:var(--bg)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:end}
-footer h2{font-size:clamp(32px,5vw,52px)}
-footer p{opacity:.8}
-footer dl{margin:0;display:grid;gap:10px}
-footer dt{font-size:14px;opacity:.7}
-footer dd{margin:0;font-weight:600;font-size:18px;overflow-wrap:anywhere}
-footer .btn{border-color:var(--bg);background:var(--bg);color:var(--ink);margin-top:8px}
-@media(max-width:900px){.svc,.why,.areas{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.hero,.proj,footer .wrap{grid-template-columns:minmax(0,1fr)}
-.line{grid-template-columns:minmax(0,1fr)}
-.stop{padding:0 0 22px 46px}
-.stop::before{top:0;bottom:0;left:9px;right:auto;width:10px;height:auto}
-.stop:first-child::before{top:14px;left:9px;border-radius:5px 5px 0 0}
-.stop:last-child::before{bottom:auto;height:14px;right:auto;border-radius:0}
-.stop::after{top:0;left:0}
-.job{grid-template-columns:minmax(0,1fr);gap:6px}}
-@media(max-width:600px){.svc,.two,.why,.areas{grid-template-columns:minmax(0,1fr)}.facts strong{font-size:26px}.skills div{grid-template-columns:minmax(0,1fr);gap:2px}nav .wrap a:not(.keep){display:none}}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-top:28px}
+.skills h3{font-size:16px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:4px 10px;font-size:14px}
+.creds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px}
+.creds div{border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.creds p{margin:4px 0 0;color:var(--mute)}
+/* contact */
+footer.contact{background:var(--term);color:var(--termink)}
+.ticket{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.ticket h2{font-size:clamp(34px,5vw,56px);color:#fff}
+.ticket p{color:#aab4bf}
+.card{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:22px;font-size:15px}
+.card .row{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #21262d}
+.card .row:last-of-type{border-bottom:0}
+.card .k{color:#7d8590;font-family:"IBM Plex Mono",monospace;font-size:14px}
+.card .v{overflow-wrap:anywhere;font-weight:500}
+.card a{color:#7ee2a8}
+.card .btn{margin-top:14px;width:100%;justify-content:center;border-color:#3fd47f;background:#3fd47f;color:#0d1117}
+.copied{color:#3fd47f;font-size:14px;min-height:20px;margin-top:8px;text-align:center}
+.fine{padding:18px max(5vw,16px);text-align:center;color:#7d8590;font-size:14px;border-top:1px solid #21262d}
+@media(max-width:960px){.hero,.demo,.ticket{grid-template-columns:minmax(0,1fr)}.cov,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.suites,.cases,.creds{grid-template-columns:minmax(0,1fr)}.suite.lead ul{columns:1}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(3){border-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--rule)}.rel{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:560px){.cov,.skills{grid-template-columns:minmax(0,1fr)}nav .wrap a:not(.keep){display:none}.term pre{font-size:13px;min-height:300px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Chirag Vyas</b><a href="#services">Services</a><a href="#testing">Testing</a><a href="#why">Why me</a><a href="#proof">Work</a><a href="#experience">Experience</a><a class="keep" href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Chirag Vyas<span>.</span></b><a href="#demo">Bug demo</a><a href="#services">Services</a><a href="#work">Work</a><a href="#log">Experience</a><a class="keep" href="#contact">Contact</a></div></nav>
 
-<header class="band"><div class="wrap">
-  <div class="hero">
-    <div>
-      <h1>Chirag Vyas</h1>
-      <p class="role">Full Stack Developer: Web, App &amp; AI <span>·</span> QA Automation Engineer</p>
-      <p class="lede">I build web apps, Android and iOS apps, and AI features, and I test everything before you receive it. With a QA automation background, I find the bugs before your users do and add the automated tests that keep them from coming back.</p>
-      <div class="cta"><a class="btn main" href="#contact">Discuss your project</a><a class="btn" href="https://github.com/chiragfreelancerupwork-tech" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/chirag-vyas-62518b76/" target="_blank" rel="noopener">LinkedIn</a></div>
-      <p class="contact-line">Working with clients worldwide (remote) · chiragfreelancerupwork@gmail.com</p>
-    </div>
-    <div class="facts">
-      <div><strong>5+</strong><span>years testing software for companies</span></div>
-      <div><strong>6</strong><span>services: web, mobile, AI, Shopify, plugins, testing</span></div>
-      <div><strong>3</strong><span>platforms tested: web, Android, iOS</span></div>
-    </div>
+<header class="band"><div class="wrap hero">
+  <div>
+    <div class="status"><i></i>Available for freelance work</div>
+    <h1>Chirag Vyas</h1>
+    <p class="role">Full Stack Developer for web, mobile apps and AI, with a QA automation background.</p>
+    <p class="lede">I build web apps, Android and iOS apps, and AI features, and I test everything before you receive it. As a QA engineer, I find the bugs <mark>before your users do</mark> and add the automated tests that keep them from coming back.</p>
+    <div class="cta"><a class="btn go" href="#contact">Start a project</a><a class="btn" href="#demo">Watch me find bugs</a></div>
+    <p class="meta">Remote, worldwide · <a href="https://github.com/chiragfreelancerupwork-tech" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/chirag-vyas-62518b76/" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
-
-  <div class="metro" aria-label="Career timeline">
-    <div class="legend"><span><i style="background:var(--amber)"></i>Technical support</span><span><i style="background:var(--blue)"></i>Quality assurance</span><span><i style="background:var(--red)"></i>QA + automation</span><span><i style="background:var(--green)"></i>Build + test</span></div>
-    <div class="line">
-      <div class="stop" style="--c:var(--amber)"><small>2017 – 2020</small><b>Technical Support</b><span>Solving customer problems within SLA</span></div>
-      <div class="stop" style="--c:var(--blue)"><small>2021 – 2022</small><b>QA Analyst</b><span>TechRover Solutions</span></div>
-      <div class="stop" style="--c:var(--blue)"><small>2022 – 2025</small><b>QA Manual Tester</b><span>CloudPeak Technologies</span></div>
-      <div class="stop" style="--c:var(--red)"><small>2025 – now</small><b>Senior QA Analyst</b><span>Crescentek</span></div>
-      <div class="stop now" style="--c:var(--green)"><small>Open for work</small><b>Freelance projects</b><span>Build and test for clients</span></div>
-    </div>
+  <div class="term" aria-label="Test run summary">
+    <header><i></i><i></i><i></i><span>chirag.spec.ts — npx playwright test</span></header>
+    <pre id="run" aria-live="polite"></pre>
+    <footer><span><b id="passed">0</b> passed</span><span>0 failed</span><span id="dur">0.0s</span><button class="rerun" id="rerun" type="button">Run again</button></footer>
   </div>
 </div></header>
 
+<div class="wrap"><div class="strip">
+  <div><strong>5+</strong><span>years testing software for companies</span></div>
+  <div><strong>3</strong><span>platforms I build and test: web, Android, iOS</span></div>
+  <div><strong>3</strong><span>automation tools: Playwright, Selenium, Appium</span></div>
+  <div><strong>6</strong><span>services: web, mobile, AI, Shopify, plugins, testing</span></div>
+</div></div>
+
+<section class="band" id="demo"><div class="wrap">
+  <h2>Try it: can you spot the bugs?</h2>
+  <p class="lede">This checkout looks fine. It has 4 problems that would cost a store real orders. Press the button to see what my tests catch.</p>
+  <div class="demo" id="demoBox">
+    <div class="app">
+      <h3>Checkout</h3><small>Sample store, made up for this demo</small>
+      <div class="fld"><label>Email</label><div class="box bad">customer@@mail.com</div><span class="pin">1</span></div>
+      <div class="fld"><label>Quantity</label><div class="box bad">-2</div><span class="pin">2</span></div>
+      <div class="fld"><label>Discount code</label><div class="box">SAVE10</div></div>
+      <div class="price"><span>Total</span><span class="bad">₹1,100.00</span></div><span class="pin" style="top:auto;bottom:118px">3</span>
+      <button class="pay bad" type="button" tabindex="-1" aria-disabled="true">Pay now</button><span class="pin" style="top:auto;bottom:10px">4</span>
+    </div>
+    <div>
+      <button class="btn go" id="hunt" type="button">Run my tests</button>
+      <ol class="bugs">
+        <li><div><b>Email accepts "@@"</b><span>Order confirmations bounce, and the customer never gets their receipt.</span></div></li>
+        <li><div><b>Quantity can be negative</b><span>A -2 order could turn into a refund nobody asked for.</span></div></li>
+        <li><div><b>Discount adds money</b><span>A ₹1,000 cart with SAVE10 should be ₹900, not ₹1,100.</span></div></li>
+        <li><div><b>Pay button looks disabled</b><span>Grey on grey fails accessibility contrast, so some buyers think they can't pay.</span></div></li>
+      </ol>
+      <p class="hint" id="hint">This is how I test your product: real inputs, edge cases, money and accessibility, before launch.</p>
+    </div>
+  </div>
+</div></section>
+
 <section class="band alt" id="services"><div class="wrap">
   <h2>What I can do for you</h2>
-  <p class="lede">Pick one service or combine them. I build the whole product, front end, back end, database and mobile app, and every build is tested before you receive it.</p>
-  <div class="svc">
-    <div class="card" style="--c:var(--blue)"><h3><i></i>QA &amp; automation testing</h3><p class="out">You launch with fewer bugs and can retest fast after every update.</p><ul><li>Testing for websites, web apps, Shopify stores and plugins</li><li>Android and iOS app testing</li><li>Automated tests with Playwright, Selenium and Appium</li><li>API testing, test cases and clear bug reports</li></ul></div>
-    <div class="card" style="--c:var(--green)"><h3><i></i>Full stack web apps, CRM &amp; ERP</h3><p class="out">You get software that fits how your business works.</p><ul><li>Web apps with Next.js, React and TypeScript</li><li>CRM to track leads, customers and follow-ups</li><li>ERP for inventory, billing and staff</li><li>Admin panels, dashboards, login and payments</li></ul></div>
-    <div class="card" style="--c:var(--blue)"><h3><i></i>Mobile app development</h3><p class="out">You get one app that runs on both Android and iOS.</p><ul><li>Android and iOS apps with React Native and Expo</li><li>One shared back end for your web and mobile app</li><li>Push notifications, in-app payments and offline mode</li><li>Tested on real devices before store release</li></ul></div>
-    <div class="card" style="--c:var(--red)"><h3><i></i>AI features &amp; chatbots</h3><p class="out">Your app answers, writes and searches for your users.</p><ul><li>AI chatbots for websites and apps</li><li>AI search, summaries and content generation</li><li>Built with the Claude and OpenAI APIs</li><li>AI answers checked for accuracy before launch</li></ul></div>
-    <div class="card" style="--c:var(--green)"><h3><i></i>Shopify development</h3><p class="out">You get a store that works on every device and is ready to sell.</p><ul><li>Store setup and theme customisation</li><li>Custom sections, pages and features</li><li>App and payment integrations</li><li>Checkout and order flow tested before launch</li></ul></div>
-    <div class="card" style="--c:var(--amber)"><h3><i></i>Plugin development</h3><p class="out">You get the missing feature without rebuilding your site.</p><ul><li>Custom WordPress and Shopify plugins</li><li>Connections to other tools and APIs</li><li>Tested on your setup before delivery</li></ul></div>
+  <p class="lede">Pick one service or combine them. I build the whole product, and every build goes through the same checks a QA engineer would run.</p>
+  <div class="suites">
+    <div class="suite lead"><div class="head"><h3>Full stack web apps, CRM &amp; ERP</h3><span class="pc">built + tested</span></div>
+      <p class="out">Software that fits how your business works: front end, back end and database in one build.</p>
+      <ul><li>Web apps with Next.js, React and TypeScript</li><li>CRM to track leads, customers and follow-ups</li><li>ERP for inventory, billing and staff</li><li>Admin panels and dashboards</li><li>Login, roles and payments</li><li>Hosted on Vercel, code on GitHub</li></ul></div>
+    <div class="suite"><div class="head"><h3>Mobile app development</h3><span class="pc">built + tested</span></div>
+      <p class="out">One app that runs on both Android and iOS.</p>
+      <ul><li>React Native and Expo</li><li>One back end shared with your web app</li><li>Push notifications, in-app payments, offline mode</li><li>Tested on real devices before store release</li></ul></div>
+    <div class="suite"><div class="head"><h3>AI features &amp; chatbots</h3><span class="pc">built + tested</span></div>
+      <p class="out">Your app answers, writes and searches for your users.</p>
+      <ul><li>AI chatbots for websites and apps</li><li>AI search, summaries and content generation</li><li>Built with the Claude and OpenAI APIs</li><li>AI answers checked for accuracy before launch</li></ul></div>
+    <div class="suite"><div class="head"><h3>Shopify development</h3><span class="pc">built + tested</span></div>
+      <p class="out">A store that works on every device and is ready to sell.</p>
+      <ul><li>Store setup and theme changes</li><li>Custom sections and features</li><li>App and payment integrations</li><li>Checkout tested before launch</li></ul></div>
+    <div class="suite"><div class="head"><h3>Plugin development</h3><span class="pc">built + tested</span></div>
+      <p class="out">The feature you're missing, without rebuilding your site.</p>
+      <ul><li>Custom WordPress and Shopify plugins</li><li>Connections to other tools and APIs</li><li>Tested on your setup before delivery</li></ul></div>
+    <div class="suite lead"><div class="head"><h3>QA &amp; automation testing</h3><span class="pc">5+ years</span></div>
+      <p class="out">You launch with fewer bugs, and can retest everything in minutes after each update.</p>
+      <ul><li>Websites, web apps, Shopify stores and plugins</li><li>Android and iOS apps, real user flows</li><li>Automated suites in Playwright, Selenium and Appium</li><li>API testing in Postman</li><li>Test plans, test cases and clear bug reports</li><li>Accessibility, responsive and cross-browser checks</li></ul></div>
   </div>
 </div></section>
 
-<section class="band" id="testing"><div class="wrap">
-  <h2>What I test</h2>
-  <p class="lede">Tested at a full-service software agency for international clients, across e-commerce, SaaS and mobile products.</p>
-  <div class="areas">
-    <div style="--c:var(--red)"><h3>E-commerce</h3><ul><li>Shopify, WooCommerce and WordPress stores</li><li>Cart, checkout and payment gateways</li><li>Product search, filters and order flow</li><li>Delivery and shipping integrations</li></ul></div>
-    <div style="--c:var(--blue)"><h3>Web apps &amp; SaaS</h3><ul><li>Dashboards and analytics</li><li>User roles, login and permissions</li><li>APIs behind SaaS platforms</li><li>Performance: page speed and slow screens</li></ul></div>
-    <div style="--c:var(--green)"><h3>Mobile apps</h3><ul><li>Android and iOS, cross-platform builds</li><li>Push notifications</li><li>In-app payments and subscriptions</li><li>Offline mode</li></ul></div>
-    <div style="--c:var(--amber)"><h3>UI/UX &amp; content</h3><ul><li>Accessibility (WCAG)</li><li>Responsive and cross-browser layouts</li><li>Live app checked against the Figma design</li><li>CMS pages, content updates and editor roles</li></ul></div>
-    <div style="--c:var(--red)"><h3>AI, DevOps &amp; marketing</h3><ul><li>AI features: chatbots, AI search, output checks</li><li>Automated tests in CI/CD pipelines</li><li>SEO checks: meta tags, broken links</li><li>Landing pages, forms and conversion tracking</li></ul></div>
-    <div style="--c:var(--blue)"><h3>How I work with clients</h3><ul><li>Several client projects at the same time</li><li>International clients across time zones</li><li>Inside offshore development teams</li><li>To client deadlines and release dates</li></ul></div>
+<section class="band" id="coverage"><div class="wrap">
+  <h2>Test coverage</h2>
+  <p class="lede">Areas I've tested at a full-service software agency for international clients.</p>
+  <div class="cov">
+    <div><h3>E-commerce</h3><p>Shopify, WooCommerce and WordPress stores; cart, checkout and payment gateways; search, filters, orders and shipping.</p></div>
+    <div><h3>Web apps &amp; SaaS</h3><p>Dashboards, user roles and permissions, the APIs behind them, and slow screens.</p></div>
+    <div><h3>Mobile apps</h3><p>Android and iOS, push notifications, in-app payments and subscriptions, offline mode.</p></div>
+    <div><h3>UI/UX &amp; content</h3><p>Accessibility (WCAG), responsive layouts, the live app against its Figma design, CMS editing.</p></div>
+    <div><h3>AI, DevOps &amp; marketing</h3><p>AI features and chatbots, tests in CI/CD pipelines, SEO basics, landing pages and tracking.</p></div>
+    <div><h3>Working with clients</h3><p>Several projects at once, international clients and offshore teams, real release deadlines.</p></div>
   </div>
-  <p class="inds"><strong>Industries:</strong> e-commerce and gifting · smart lockers and IoT · online competitions · digital marketing · healthcare · solar</p>
+  <div class="inds"><span>E-commerce &amp; gifting</span><span>Smart lockers &amp; IoT</span><span>Online competitions</span><span>Digital marketing</span><span>Healthcare</span><span>Solar</span></div>
 </div></section>
 
-<section class="band" id="why"><div class="wrap">
-  <h2>Why clients can trust the work</h2>
-  <div class="why">
-    <div><h3>A tester builds it</h3><p>Most bugs come from paths nobody tested. I check the edge cases, wrong inputs and different devices before handover, not after you complain.</p></div>
-    <div><h3>Real product experience</h3><p>I've tested healthcare portals for staff, patients and admins, and I automate testing on a live web and mobile product today.</p></div>
-    <div><h3>Faster delivery</h3><p>I use AI tools to write code, test cases and documentation faster, then review and test the result myself. You get quicker delivery without lower quality.</p></div>
-    <div><h3>Clear communication</h3><p>I write test plans and bug reports that developers and managers act on, and I've led a small QA team. You always know what's done and what's left.</p></div>
+<section class="band alt" id="work"><div class="wrap">
+  <h2>Case files</h2>
+  <div class="cases">
+    <article class="case"><header><b>Solar Flow: web + mobile app</b><span>Crescentek · 2025 – now</span></header><div class="body">
+      <dl><div><dt>Problem</dt><dd>Every release needed the same web and mobile checks repeated by hand.</dd></div>
+      <div><dt>What I did</dt><dd>Automated the main web flows in Playwright (TypeScript) and mobile flows in Appium (Java), then fixed flaky tests until the suites ran reliably.</dd></div>
+      <div class="res"><dt>Result</dt><dd>Core user journeys are rechecked automatically after each change.</dd></div></dl>
+      <div class="tags"><span>Playwright</span><span>TypeScript</span><span>Appium</span><span>Java</span><span>Selenium</span></div></div></article>
+    <article class="case"><header><b>Healthcare platform: 3 portals</b><span>CloudPeak · 2022 – 2025</span></header><div class="body">
+      <dl><div><dt>Problem</dt><dd>Staff, patient and admin portals on web, Android and iOS had to work together without errors in patient data.</dd></div>
+      <div><dt>What I did</dt><dd>Ran end-to-end, regression and API tests across all three portals, and led a 2-member QA team.</dd></div>
+      <div class="res"><dt>Result</dt><dd>Defects caught before release; awarded Employee of the Month for innovation in testing.</dd></div></dl>
+      <div class="tags"><span>Manual testing</span><span>Postman</span><span>JIRA</span><span>GitLab</span><span>Android</span><span>iOS</span></div></div></article>
   </div>
 </div></section>
 
-<section class="band alt" id="proof"><div class="wrap">
-  <h2>Selected work</h2>
-  <div class="proj">
-    <div>
-      <h3>Solar Flow: web and mobile app</h3>
-      <p class="lede" style="margin-top:8px">The problem: every release needed the same checks repeated by hand on web and mobile, which was slow and easy to miss.</p>
-      <p><strong>What I did:</strong> built automated tests for the main web workflows in Playwright, and for the mobile app with Appium, then debugged failures until the suites ran reliably.</p>
-      <p><strong>Outcome:</strong> core user journeys can be rechecked automatically after each change, instead of being retested by hand every time.</p>
-      <div class="tags"><span>Playwright</span><span>TypeScript</span><span>Appium</span><span>Java</span><span>Selenium WebDriver</span></div>
+<section class="band" id="log"><div class="wrap">
+  <h2>Release history</h2>
+  <div class="log">
+    <div class="rel now"><span class="v">2025 – now</span><div><h3>Senior QA Analyst · Outright Solutions (Crescentek)</h3><ul><li>Test plans and test cases from requirements, risky paths first</li><li>Playwright and Appium automation; API tests in Postman; JIRA and GitLab</li></ul></div></div>
+    <div class="rel"><span class="v">2022 – 2025</span><div><h3>QA Manual Tester · CloudPeak Technologies</h3><ul><li>Healthcare platform on web, Android and iOS; led a 2-member QA team</li><li>Employee of the Month</li></ul></div></div>
+    <div class="rel"><span class="v">2021 – 2022</span><div><h3>QA Analyst · TechRover Solutions</h3><p>Test plans from client requirements, web app testing, defect and closure reports.</p></div></div>
+    <div class="rel"><span class="v">2017 – 2020</span><div><h3>Technical Support</h3><p>Sridev Technology, Zulu Teleservices (Airtel), Wings Net Global: solving customer issues within SLA.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <h2>Toolkit</h2>
+  <div class="skills">
+    <div><h3>Web development</h3><div class="chips"><span>Next.js</span><span>React</span><span>TypeScript</span><span>JavaScript</span><span>Tailwind CSS</span></div></div>
+    <div><h3>Mobile apps</h3><div class="chips"><span>React Native</span><span>Expo</span><span>Android</span><span>iOS</span></div></div>
+    <div><h3>Back end &amp; data</h3><div class="chips"><span>Node.js</span><span>REST APIs</span><span>Supabase</span><span>Prisma</span><span>SQL</span><span>PostgreSQL</span><span>MySQL</span></div></div>
+    <div><h3>AI integration</h3><div class="chips"><span>Claude API</span><span>OpenAI API</span><span>Vercel AI SDK</span><span>Chatbots</span><span>AI search</span></div></div>
+    <div><h3>Login, payments &amp; hosting</h3><div class="chips"><span>Supabase Auth</span><span>Clerk</span><span>Stripe</span><span>Razorpay</span><span>Vercel</span><span>Expo EAS</span></div></div>
+    <div><h3>E-commerce &amp; CMS</h3><div class="chips"><span>Shopify</span><span>WooCommerce</span><span>WordPress</span><span>Plugins</span></div></div>
+    <div><h3>Test automation</h3><div class="chips"><span>Playwright</span><span>Selenium WebDriver</span><span>Appium</span><span>Appium Inspector</span><span>Java</span></div></div>
+    <div><h3>Testing</h3><div class="chips"><span>Functional</span><span>End-to-end</span><span>Regression</span><span>API (Postman)</span><span>Accessibility</span><span>Cross-browser</span></div></div>
+    <div><h3>Workflow &amp; AI coding</h3><div class="chips"><span>GitHub</span><span>GitLab</span><span>JIRA</span><span>CI/CD</span><span>Figma checks</span><span>Claude Code</span><span>Cursor</span><span>ChatGPT</span></div></div>
+  </div>
+  <p class="hint">AI coding tools speed up writing code, tests and docs; I review and test every result myself. Languages: English, Hindi, Gujarati.</p>
+  <div class="creds">
+    <div><b>Testing Automation with AI</b><p>Certification · STAD Solution</p></div>
+    <div><b>B.E. &amp; Diploma, Electronics and Communication</b><p>2017 · 2014</p></div>
+  </div>
+</div></section>
+
+<footer class="contact" id="contact">
+  <div class="band"><div class="wrap ticket">
+    <div><h2>Open a ticket.</h2><p>Tell me the web app, mobile app or AI feature you need built or tested. I'll reply with a clear plan, timeline and price.</p></div>
+    <div class="card">
+      <div class="row"><span class="k">email</span><span class="v"><a href="mailto:chiragfreelancerupwork@gmail.com">chiragfreelancerupwork@gmail.com</a></span></div>
+      <div class="row"><span class="k">github</span><span class="v"><a href="https://github.com/chiragfreelancerupwork-tech" target="_blank" rel="noopener">chiragfreelancerupwork-tech</a></span></div>
+      <div class="row"><span class="k">linkedin</span><span class="v"><a href="https://www.linkedin.com/in/chirag-vyas-62518b76/" target="_blank" rel="noopener">chirag-vyas-62518b76</a></span></div>
+      <div class="row"><span class="k">location</span><span class="v">Remote, worldwide</span></div>
+      <button class="btn" id="copy" type="button">Copy email address</button>
+      <div class="copied" id="copied" aria-live="polite"></div>
     </div>
-    <div>
-      <h3>Healthcare platform: staff, patient and admin portals</h3>
-      <p class="lede" style="margin-top:8px">The problem: three connected portals on web, Android and iOS had to work together without errors in patient data.</p>
-      <p><strong>What I did:</strong> designed and ran end-to-end, regression and API tests across all three portals, and led a 2-member QA team.</p>
-      <p><strong>Outcome:</strong> defects were found and fixed before release, and the quality of my work earned Employee of the Month at CloudPeak.</p>
-      <div class="tags"><span>Manual testing</span><span>Postman</span><span>JIRA</span><span>GitLab</span><span>Android</span><span>iOS</span></div>
-    </div>
-  </div>
-</div></section>
+  </div></div>
+  <div class="fine">Chirag Vyas · Full Stack Developer (Web, App &amp; AI) · QA Automation Engineer</div>
+</footer>
 
-<section class="band" id="skills"><div class="wrap">
-  <h2>Skills &amp; tools</h2>
-  <dl class="skills">
-    <div><dt>Web development</dt><dd>Next.js, React, TypeScript, JavaScript, Tailwind CSS</dd></div>
-    <div><dt>Mobile apps</dt><dd>React Native, Expo (Android and iOS)</dd></div>
-    <div><dt>Back end</dt><dd>Node.js, REST APIs, Supabase, Prisma</dd></div>
-    <div><dt>AI integration</dt><dd>Claude API, OpenAI API, Vercel AI SDK, chatbots, AI search</dd></div>
-    <div><dt>Login &amp; payments</dt><dd>Supabase Auth, Clerk, Stripe, Razorpay</dd></div>
-    <div><dt>Hosting</dt><dd>Vercel, Expo EAS, GitHub</dd></div>
-    <div><dt>E-commerce</dt><dd>Shopify stores, WordPress and Shopify plugins</dd></div>
-    <div><dt>Test automation</dt><dd>Playwright, Selenium WebDriver, Appium, TypeScript, Java</dd></div>
-    <div><dt>Manual testing</dt><dd>Functional, end-to-end, regression, UI/UX, cross-browser, mobile, accessibility (WCAG)</dd></div>
-    <div><dt>API testing</dt><dd>Postman, REST APIs</dd></div>
-    <div><dt>AI coding tools</dt><dd>Claude Code, Cursor, ChatGPT, used to speed up coding, testing and documentation</dd></div>
-    <div><dt>Project tools</dt><dd>JIRA, GitLab, GitHub, Figma (design checks), CI/CD pipelines</dd></div>
-    <div><dt>Database</dt><dd>SQL, MySQL, PostgreSQL</dd></div>
-    <div><dt>Ways of working</dt><dd>Agile, Scrum, test planning, defect tracking</dd></div>
-    <div><dt>Languages</dt><dd>English, Hindi, Gujarati</dd></div>
-  </dl>
-</div></section>
+<script>
+{
+const specs=[
+  ['builds web apps with Next.js and React','full stack'],
+  ['builds Android and iOS apps','React Native'],
+  ['adds AI chatbots and AI search','Claude, OpenAI'],
+  ['builds Shopify stores and plugins','e-commerce'],
+  ['finds bugs before your users do','5+ yrs QA'],
+  ['automates Playwright, Selenium, Appium','3 tools'],
+  ['ships every build tested','always'],
+  ['works with clients worldwide','remote']
+];
+const pre=document.getElementById('run'),passed=document.getElementById('passed'),dur=document.getElementById('dur');
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer=null;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function line(i){const [t,n]=specs[i];return '<span class="ok">  ✓</span> '+(i+1)+' chirag › '+esc(t)+' <span class="dim">('+esc(n)+')</span>\n'}
+const headTxt='<span class="dim">Running '+specs.length+' tests using 1 worker</span>\n\n';
+const doneTxt='\n<span class="ok">  '+specs.length+' passed</span> <span class="dim">— ready to hire</span>';
+function finish(){pre.innerHTML=headTxt+specs.map((_,i)=>line(i)).join('')+doneTxt;passed.textContent=specs.length;dur.textContent='4.2s'}
+function play(){
+  clearInterval(timer);
+  if(reduce){finish();return}
+  let i=0;pre.innerHTML=headTxt;passed.textContent='0';dur.textContent='0.0s';
+  timer=setInterval(()=>{
+    if(i<specs.length){pre.innerHTML+=line(i);i++;passed.textContent=i;dur.textContent=(i*0.52).toFixed(1)+'s'}
+    else{pre.innerHTML+=doneTxt;dur.textContent='4.2s';clearInterval(timer)}
+  },430);
+}
+play();
+document.getElementById('rerun').addEventListener('click',play);
 
-<section class="band alt" id="experience"><div class="wrap">
-  <h2>Experience</h2>
-  <div class="jobs">
-    <div class="job" style="--c:var(--red)"><div><div class="when">Jul 2025 – Present</div><div class="where">Rajkot, India</div></div><div><h3>Senior QA Analyst · Outright Solutions (Crescentek)</h3><ul><li>Turn requirements and user stories into test plans and test cases</li><li>Automate web testing with Playwright and mobile testing with Appium</li><li>Test APIs in Postman and track defects to closure in JIRA and GitLab</li></ul></div></div>
-    <div class="job" style="--c:var(--blue)"><div><div class="when">Nov 2022 – Feb 2025</div><div class="where">Rajkot, India</div></div><div><h3>QA Manual Tester · CloudPeak Technologies</h3><ul><li>Tested a healthcare platform on web, Android and iOS</li><li>Led a 2-member QA team and coordinated releases with developers</li><li>Awarded Employee of the Month for testing work and product contribution</li></ul></div></div>
-    <div class="job" style="--c:var(--blue)"><div><div class="when">Jan 2021 – Oct 2022</div><div class="where">Rajkot, India</div></div><div><h3>QA Analyst (Manual Tester) · TechRover Solutions</h3><ul><li>Wrote test plans from client requirements and tested web applications</li><li>Reported defects in JIRA and delivered test closure reports to clients</li></ul></div></div>
-    <div class="job" style="--c:var(--amber)"><div><div class="when">Feb 2017 – Dec 2020</div><div class="where">Gujarat, India</div></div><div><h3>Technical Support · Sridev Technology, Zulu Teleservices (Airtel), Wings Net Global</h3><ul><li>Solved customer issues within SLA and found root causes</li><li>Trained new support team members</li></ul></div></div>
-  </div>
-  <div class="two">
-    <div class="card" style="--c:var(--green)"><h3><i></i>Certification</h3><p><strong>Testing Automation with AI</strong><br><span style="color:var(--mute)">STAD Solution</span></p></div>
-    <div class="card" style="--c:var(--blue)"><h3><i></i>Education</h3><p><strong>B.E., Electronics &amp; Communication</strong> · 2017<br><strong>Diploma, Electronics &amp; Communication</strong> · 2014</p></div>
-  </div>
-</div></section>
+const box=document.getElementById('demoBox'),hunt=document.getElementById('hunt');
+hunt.addEventListener('click',()=>{
+  const on=box.classList.toggle('found');
+  hunt.textContent=on?'Hide results':'Run my tests';
+  document.getElementById('hint').textContent=on?'4 bugs found, each one a lost order or an angry customer. Your product deserves this check before launch.':'This is how I test your product: real inputs, edge cases, money and accessibility, before launch.';
+});
 
-<footer class="band" id="contact"><div class="wrap">
-  <div><h2>Have a project in mind?</h2><p>Tell me the web app, mobile app or AI feature you need built or tested. I'll reply with a clear plan, timeline and price.</p><a class="btn" href="mailto:chiragfreelancerupwork@gmail.com">Email me</a></div>
-  <dl>
-    <div><dt>Email</dt><dd>chiragfreelancerupwork@gmail.com</dd></div>
-    <div><dt>GitHub</dt><dd><a href="https://github.com/chiragfreelancerupwork-tech" target="_blank" rel="noopener">github.com/chiragfreelancerupwork-tech</a></dd></div>
-    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/chirag-vyas-62518b76/" target="_blank" rel="noopener">linkedin.com/in/chirag-vyas-62518b76</a></dd></div>
-    <div><dt>Location</dt><dd>Worldwide (remote)</dd></div>
-  </dl>
-</div></footer>
+const copyBtn=document.getElementById('copy'),copied=document.getElementById('copied');
+copyBtn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('chiragfreelancerupwork@gmail.com');copied.textContent='Copied. Paste it into your email app.'}
+  catch(e){copied.textContent='chiragfreelancerupwork@gmail.com'}
+});
+}
+</script>
 </body>
 </html>
