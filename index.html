@@ -11,10 +11,10 @@
 /* VOICE everyday-occasion: a freelancer's page that must feel unlike any template
    IDEA a test report: the page is a QA run on Chirag himself, every claim a passing check
    PICTURE a live test runner in the hero that runs his specs, plus a clickable "find the bugs" demo
-   COLOUR white paper, ink #101418, pass green #0f9d58, bug red #e5484d, highlighter yellow #ffe14d
+   COLOUR electric cobalt #2b3ff5 hero field, acid lime #c6f432 for build/pass, coral #ff5a4e for bugs, deep ink #0b0f2e
    TYPE IBM Plex Sans for reading, IBM Plex Mono only inside the runner and labels of code
    LAYOUT laptop: name and promise left, runner right; phone: name, runner, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#4b5563,#a3acb8);--rule:light-dark(#e4e7eb,#262b31);--panel:light-dark(#f6f7f9,#171b20);--pass:light-dark(#0f9d58,#34c77b);--bug:light-dark(#e5484d,#ff6b70);--hl:light-dark(#ffe14d,#c9a800);--term:#0d1117;--termink:#d6dde6}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f2e);--ink:light-dark(#0b0f2e,#eef0ff);--mute:light-dark(#4a5070,#aab0d6);--rule:light-dark(#e3e5f2,#232a5e);--panel:light-dark(#eef0ff,#121845);--pass:light-dark(#2b3ff5,#c6f432);--bug:#ff5a4e;--hl:#c6f432;--cobalt:#2b3ff5;--lime:#c6f432;--term:#0b0f2e;--termink:#dfe3ff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -172,6 +172,39 @@ section,header.band{position:relative}
 .toast.show{transform:translate(-50%,0)}
 .toast a{color:var(--hl);font-weight:600;white-space:nowrap}
 .toast button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer;min-width:32px;min-height:32px}
+
+/* cobalt hero field */
+header.band{background:var(--cobalt);color:#fff}
+header.band .lede,header.band .meta{color:#d7dbff}
+header.band .meta a{color:#fff}
+header.band .role{color:#fff}
+header.band mark{background:none;color:var(--lime);font-weight:600;padding:0}
+header.band .who b{color:#fff}
+header.band .status{color:var(--lime);border-color:color-mix(in srgb,var(--lime) 55%,transparent)}
+header.band .status i{background:var(--lime)}
+header.band .btn{border-color:#fff;color:#fff}
+header.band .btn.go{background:var(--lime);border-color:var(--lime);color:#0b0f2e}
+header.band :focus-visible{outline-color:var(--lime)}
+.hero h1 .one b{color:var(--lime)}
+.hero h1 .two{color:#c9cfff}
+.hero h1 .two b{color:#ff8a80}
+.term{box-shadow:0 30px 60px -30px #000a}
+.term .ok{color:var(--lime)}
+.term footer b,.modes button[data-m=build][aria-pressed=true]{color:var(--lime)}
+.caret{background:var(--lime)}
+.btn.go{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.suite.lead{border-color:var(--cobalt)}
+.suite .pc{color:var(--cobalt)}
+.strip strong{color:var(--cobalt)}
+.case .res{background:color-mix(in srgb,var(--lime) 28%,transparent);border-left-color:var(--cobalt)}
+.inds span{border-color:color-mix(in srgb,var(--cobalt) 35%,transparent)}
+footer.contact .card a{color:var(--lime)}
+footer.contact .card .btn{background:var(--lime);border-color:var(--lime);color:#0b0f2e}
+.copied{color:var(--lime)}
+nav b span{color:var(--cobalt)}
+.hunt.done{color:var(--cobalt);border-color:var(--cobalt)}
+:root[data-theme=dark] .strip strong,:root[data-theme=dark] .suite .pc{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .strip strong,:root:not([data-theme=light]) .suite .pc{color:var(--lime)}}
 @media(max-width:960px){.hero,.demo,.ticket{grid-template-columns:minmax(0,1fr)}.cov,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.suites,.cases,.creds{grid-template-columns:minmax(0,1fr)}.suite.lead ul{columns:1}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip div:nth-child(3){border-left:0}.strip div:nth-child(n+3){border-top:1px solid var(--rule)}.rel{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media(max-width:560px){.cov,.skills{grid-template-columns:minmax(0,1fr)}nav .wrap a:not(.keep){display:none}.term pre{font-size:13px;min-height:300px}}
